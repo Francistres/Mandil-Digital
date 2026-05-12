@@ -4,7 +4,7 @@
       <p style="color: #bdc3c7;">Propietario: <strong>${e.usuario}</strong></p>
       
       <div class="bolsillo">
-        <h3 style="color: white;">📦 Bolsillo de Herramientas:</h3>
+        <h3 style="color: white;"> Bolsillo de Herramientas:</h3>
         <div id="lista-herramientas">
           ${e.herramientas.map((e,t)=>`
             <span class="herramienta-tag">

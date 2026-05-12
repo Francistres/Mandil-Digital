@@ -4,12 +4,17 @@
         <p>Propietario: <strong>${e.usuario}</strong></p>
         
         <div class="bolsillo">
-          <h3> Bolsillo de Herramientas:</h3>
+          <h3>📦 Bolsillo de Herramientas:</h3>
           <div id="lista-herramientas">
-            ${e.herramientas.map(e=>`<span class="herramienta-tag">${e}</span>`).join(``)}
+            ${e.herramientas.map((e,t)=>`
+              <span class="herramienta-tag">
+                ${e} 
+                <button class="btn-borrar" data-index="${t}">×</button>
+              </span>
+            `).join(``)}
           </div>
         </div>
 
         <button id="btn-agregar">Añadir Herramienta</button>
       </div>
-    `,document.querySelector(`#btn-agregar`)?.addEventListener(`click`,r))}function r(){let t=prompt(`¿Qué herramienta quieres guardar?`);t&&(e.herramientas.push(t),n())}n();
+    `,document.querySelector(`#btn-agregar`)?.addEventListener(`click`,r),document.querySelectorAll(`.btn-borrar`).forEach(e=>{e.addEventListener(`click`,e=>{let t=e.target;i(parseInt(t.getAttribute(`data-index`)||`0`))})}))}function r(){let t=prompt(`¿Qué herramienta quieres guardar?`);t&&(e.herramientas.push(t),n())}function i(t){e.herramientas.splice(t,1),n()}n();
